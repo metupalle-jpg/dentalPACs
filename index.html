@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>dentalPACs · Weasis CBCT</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <header class="bar">
+    <div>
+      <h1>dentalPACs</h1>
+      <div class="sub">CBCT worklist · Weasis · reports</div>
+    </div>
+    <div class="right">
+      <a class="btn" id="downloadBtn" href="https://github.com/nroduit/Weasis/releases/latest">Download Weasis for Windows</a>
+      <button class="ghost" id="addStudy" style="color:#fff;border-color:#fff">Add study</button>
+    </div>
+  </header>
+  <div class="wrap">
+    <aside>
+      <h2>Worklist</h2>
+      <input class="search" id="q" placeholder="Search patient, study, or report" />
+      <div id="list"></div>
+      <h2 style="margin-top:16px">Reports</h2>
+      <input class="search" id="rq" placeholder="Search saved reports" />
+      <div id="reportHits" class="report-list"></div>
+    </aside>
+    <main>
+      <div class="banner">
+        <div>
+          <strong>Open in Weasis.</strong>
+          <p>Install Weasis once. Curved MPR rebuilds the panoramic along the arch. This page holds the worklist and the reports.</p>
+        </div>
+        <button id="openWeasis">Open in Weasis</button>
+        <button class="ghost" id="openLocal">Open a local folder</button>
+      </div>
+      <div class="split">
+        <section class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h2 id="studyTitle" style="margin:0">Select a study</h2>
+            <span class="note" id="status"></span>
+          </div>
+          <div class="meta-grid" style="margin-top:10px">
+            <div><label>Patient</label><input id="patient" /></div>
+            <div><label>Study date</label><input id="studyDate" /></div>
+            <div><label>Study type</label><input id="studyType" /></div>
+            <div><label>Report date and time</label><input id="reportAt" /></div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+            <img id="logo" alt="" style="max-height:36px;display:none" />
+            <label class="btn ghost" style="display:inline-block">Add logo<input id="logoFile" type="file" accept="image/*" hidden /></label>
+          </div>
+          <div class="tools">
+            <button class="ghost" data-cmd="bold"><b>B</b></button>
+            <button class="ghost" data-cmd="italic"><i>I</i></button>
+            <button class="ghost" data-cmd="insertUnorderedList">List</button>
+            <button class="ghost" id="insertFindings">Findings</button>
+            <button class="ghost" id="insertImpression">Impression</button>
+          </div>
+          <div class="editor" id="editor" contenteditable="true"></div>
+          <div class="tools">
+            <button id="save">Save</button>
+            <button class="ghost" id="saveTpl">Save as template</button>
+            <button class="ghost" id="pdf">Export PDF</button>
+            <label class="note"><input type="checkbox" id="asTpl" /> also keep as template</label>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:8px">
+            <img id="sig" class="sig" alt="" style="display:none" />
+            <label class="btn ghost" style="display:inline-block">Add signature<input id="sigFile" type="file" accept="image/*" hidden /></label>
+            <span class="note" id="sigStamp"></span>
+          </div>
+        </section>
+        <section class="card">
+          <h2 style="margin-top:0">Reports on this study</h2>
+          <div id="studyReports" class="report-list"></div>
+          <h2>Templates</h2>
+          <div id="templates" class="report-list"></div>
+          <h2>Install on a Windows PC</h2>
+          <p class="note">Weasis is a desktop app. Download it, then this worklist launches it. Curved MPR is in the Weasis viewer, not in the browser.</p>
+          <p><a class="btn" href="https://github.com/nroduit/Weasis/releases/latest/download/Weasis-4.8.1-x86-64.msi">Weasis 4.8.1 MSI</a></p>
+          <p class="note">Or run <code>install/Install-dentalPACs.ps1</code> from the <a href="https://github.com/metupalle-jpg/dentalPACs">dentalPACs</a> repo. It installs Weasis and opens this worklist locally.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
